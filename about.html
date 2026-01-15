@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rreth Nesh - Alb-Energy</title>
+    <meta name="description"
+        content="Mëso më shumë për Alb-Energy, kompaninë tënde të besueshme për energji diellore dhe depozitim uji në Shqipëri.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        secondary: '#28A745',
+                        accent: '#FFC107',
+                        dark: '#212529',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        heading: ['"Hedvig Letters Sans"', 'sans-serif'],
+                        body: ['"Quattrocento Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F8F9FA;
+            --primary-color: #007BFF;
+            --secondary-color: #28A745;
+            --accent-color: #FFC107;
+            --text-dark: #212529;
+            --text-light: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        .font-heading {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(248, 249, 250, 0.95);
+        }
+
+        .wishlist-counter {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 123, 255, 0.1), rgba(40, 167, 69, 0.1)), url('team-about.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.25rem;
+            width: 2px;
+            height: calc(100% - 0.5rem);
+            background-color: #e2e8f0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        .stats-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed-top w-full z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="font-heading text-2xl font-bold text-primary">
+                <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Kreu</a>
+                <a href="about.html" class="text-primary font-medium">Rreth Nesh</a>
+                <a href="catalog.html"
+                    class="text-gray-700 hover:text-primary font-medium transition-colors">Katalogu</a>
+                <a href="wishlist.html"
+                    class="text-gray-700 hover:text-primary font-medium transition-colors">Wishlist</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="wishlist.html" class="relative p-2 text-gray-700 hover:text-primary transition-colors">
+                    <i class="fas fa-heart text-xl"></i>
+                    <span id="wishlist-counter"
+                        class="wishlist-counter absolute -top-1 -right-1 text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-4">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="index.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Kreu</a>
+                <a href="about.html" class="block text-primary font-medium">Rreth Nesh</a>
+                <a href="catalog.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Katalogu</a>
+                <a href="wishlist.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Wishlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-24 pb-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-0"></div> <!-- Added overlay for better text contrast -->
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="font-heading text-4xl md:text-5xl font-bold mb-6 text-white drop-shadow-lg reveal">
+                    Rreth Alb-Energy
+                </h1>
+                <p class="text-lg md:text-xl text-white drop-shadow-md max-w-2xl mx-auto reveal stagger-delay-1">
+                    Kompania jote e besueshme për zgjidhje të qëndrueshme të energjisë diellore dhe depozitimit të ujit
+                    në Shqipëri.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold mb-6 text-gray-800">
+                        Historia Jonë
+                    </h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed">
+                        <p>
+                            Alb-Energy operon në treg që prej vitit 2003 me një vizion të qartë: të ofrojmë cilësinë më
+                            të lartë dhe zgjidhje të qëndrueshme.
+                        </p>
+                        <p>
+                            Ne kemi krijuar partneritete të forta me bashkëpunëtorë shqiptarë, turq dhe grekë për
+                            tregtimin dhe prodhimin e paneleve diellore. Kjo na lejon të sjellim teknologjinë më të
+                            fundit në tregun vendas.
+                        </p>
+                        <p>
+                            Bazuar në materialin Inox 316, ne ofrojmë produkte me jetëgjatësi maksimale dhe 7 vite
+                            garanci për klientët tanë. Përveç paneleve diellore, ne ofrojmë gjithashtu kondicionerë,
+                            kaldaja, soba me dru dhe bërsi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative reveal stagger-delay-1">
+                    <img src="team-about.png" alt="Ekipi Alb-Energy"
+                        class="rounded-xl shadow-lg w-full hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Misioni dhe Vizioni
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Përkushtimi ynë për një Shqipëri më të gjelbër dhe të qëndrueshme
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg reveal stagger-delay-1">
+                    <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-center">Misioni</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Të ofrojmë zgjidhje të avancuara dhe të qëndrueshme të energjisë diellore dhe depozitimit të
+                        ujit, duke i bërë ato të aksesueshme për çdo familje dhe biznes në Shqipëri. Ne synojmë të ulim
+                        varësinë nga burimet tradicionale të energjisë dhe të kontribuojmë në një mjedis më të pastër.
+                    </p>
+                </div>
+
+                <div class="card-hover bg-white p-8 rounded-xl shadow-lg reveal stagger-delay-2">
+                    <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-center">Vizioni</h3>
+                    <p class="text-gray-600 text-center leading-relaxed">
+                        Të bëhemi lider në tranzicionin energjetik të Shqipërisë drejt burimeve të rinovueshme.
+                        Vizionojmë një të ardhme ku çdo ndërtesë prodhon energjinë e vet të pastër, ku uji ruhet me
+                        eficiencë dhe ku komuniteti ynë lulëzon në një mjedis të shëndetshëm dhe të qëndrueshëm.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Vlerat Tona
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Parimet që udhëheqin çdo veprim tonë
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="card-hover bg-white p-8 rounded-xl shadow-lg text-center border border-gray-100 reveal stagger-delay-1">
+                    <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-4">Cilësia më e Mirë (Inox 316)</h3>
+                    <p class="text-gray-600">
+                        Përdorim material Inox 316 për produktet tona, duke garantuar rezistencë maksimale ndaj
+                        korrozionit dhe një jetëgjatësi mbi 7 vite me kosto zero mirëmbajtje.
+                    </p>
+                </div>
+
+                <div
+                    class="card-hover bg-white p-8 rounded-xl shadow-lg text-center border border-gray-100 reveal stagger-delay-2">
+                    <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-4">Besueshmëri</h3>
+                    <p class="text-gray-600">
+                        Jemi të përkushtuar të ofrojmë shërbime të besueshme dhe profesionale, me garanci të plotë për
+                        çdo instalim dhe produkt.
+                    </p>
+                </div>
+
+                <div
+                    class="card-hover bg-white p-8 rounded-xl shadow-lg text-center border border-gray-100 reveal stagger-delay-3">
+                    <div class="feature-icon w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-leaf text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-4">Qëndrueshmëri</h3>
+                    <p class="text-gray-600">
+                        Çdo zgjidhje që ofrojmë është e projektuar për të qenë miqësore me mjedisin dhe për të
+                        kontribuar në një të ardhme më të gjelbër.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white reveal">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="stats-number text-4xl md:text-5xl font-bold mb-2 text-white">500+</div>
+                    <p class="text-lg text-white/90">Familje të Kënaqura</p>
+                </div>
+
+                <div>
+                    <div class="stats-number text-4xl md:text-5xl font-bold mb-2 text-white">100+</div>
+                    <p class="text-lg text-white/90">Biznese të Furnizuara</p>
+                </div>
+
+                <div>
+                    <div class="stats-number text-4xl md:text-5xl font-bold mb-2 text-white">2MW+</div>
+                    <p class="text-lg text-white/90">Kapacitet i Instaluar</p>
+                </div>
+
+                <div>
+                    <div class="stats-number text-4xl md:text-5xl font-bold mb-2 text-white">6</div>
+                    <p class="text-lg text-white/90">Vite Eksperiencë</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Udhëtimi Ynë
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Momentet kryesore që kanë formësuar kompaninë tonë
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-8">
+                    <div class="timeline-item reveal stagger-delay-1">
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                            <div class="flex items-center mb-2">
+                                <span
+                                    class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">2018</span>
+                                <h3 class="font-heading text-xl font-bold ml-4">Themelimi i Alb-Energy</h3>
+                            </div>
+                            <p class="text-gray-600">
+                                Alb-Energy u themelua me një ekip të vogël dhe një vizion të madh për të transformuar
+                                sektorin e energjisë në Shqipëri.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal stagger-delay-2">
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                            <div class="flex items-center mb-2">
+                                <span
+                                    class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">2019</span>
+                                <h3 class="font-heading text-xl font-bold ml-4">100 Instalimet e Para</h3>
+                            </div>
+                            <p class="text-gray-600">
+                                Arritëm një moment të rëndësishëm me 100 instalimet e para të sistemeve diellore, duke
+                                vërtetuar kërkesën në rritje për energji të pastër.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal stagger-delay-3">
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                            <div class="flex items-center mb-2">
+                                <span
+                                    class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">2021</span>
+                                <h3 class="font-heading text-xl font-bold ml-4">Partneriteti Ndërkombëtar</h3>
+                            </div>
+                            <p class="text-gray-600">
+                                Filluam partneritetin me markat kryesore ndërkombëtare si SunPower dhe JinkoSolar, duke
+                                ofruar produkte premium.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal stagger-delay-3">
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                            <div class="flex items-center mb-2">
+                                <span
+                                    class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">2023</span>
+                                <h3 class="font-heading text-xl font-bold ml-4">Zgjerimi i Shërbimeve</h3>
+                            </div>
+                            <p class="text-gray-600">
+                                Shtuam shërbimet tona me depozita uji dhe sisteme të avancuara të ruajtjes së energjisë,
+                                për një ofertë më të plotë.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal stagger-delay-3">
+                        <div
+                            class="bg-white p-6 rounded-lg shadow-md border-2 border-primary hover:shadow-xl transition-shadow">
+                            <div class="flex items-center mb-2">
+                                <span
+                                    class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-medium">2024</span>
+                                <h3 class="font-heading text-xl font-bold ml-4">Lider në Treg</h3>
+                            </div>
+                            <p class="text-gray-600">
+                                Sot, Alb-Energy është një nga kompanitë kryesuese në Shqipëri për energji diellore, me
+                                më shumë se 500 instalime të suksesshme.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-white reveal">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-heading text-3xl md:text-4xl font-bold mb-6 text-gray-800">
+                Bashkohu me Revolucionin Energjetik
+            </h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Jemi gati të të ndihmojmë të fillosh udhëtimin tënd drejt pavarësisë energjetike dhe një jete më të
+                gjelbër.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="catalog.html"
+                    class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg inline-block hover:scale-105 transition-transform">
+                    Eksploro Produkte
+                </a>
+                <a href="#"
+                    class="btn-secondary px-8 py-4 rounded-lg font-semibold text-lg inline-block hover:scale-105 transition-transform">
+                    <i class="fab fa-whatsapp mr-2"></i>Kontakto në WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-heading text-2xl font-bold mb-4">
+                        <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Zgjidhja jote e besueshme për energji të pastër dhe depozitim uji.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Produkte</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="catalog.html?category=solar" class="hover:text-white transition-colors">Panele
+                                Diellore</a></li>
+                        <li><a href="catalog.html?category=water" class="hover:text-white transition-colors">Depozita
+                                Uji</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kompania</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">Rreth Nesh</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kontakt</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> +355 68 310 3828</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@alb-energy.al</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Tiranë, Shqipëri</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Alb-Energy. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

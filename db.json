@@ -1,0 +1,154 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Panel Diellor 500W",
+      "category": "solar",
+      "power": 500,
+      "brand": "SunPower",
+      "price": "450€",
+      "image": "uploads/1767953383478-824784248-20260108_201738.jpg",
+      "description": "Panel diellor me eficiencë të lartë dhe teknologji të avancuar.",
+      "specs": {
+        "power": "500W",
+        "efficiency": "22%",
+        "warranty": "25 vjet"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Panel Diellor 3000",
+      "category": "solar",
+      "power": 400,
+      "brand": "GoTech",
+      "price": "350€",
+      "image": "uploads/1767972256559-139075246-Panele diellore.png",
+      "description": "Panel diellor me raport cilësi-çmim të shkëlqyer.",
+      "specs": {
+        "power": "400W",
+        "efficiency": "20%",
+        "warranty": "10"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Panel Diellor 300W",
+      "category": "solar",
+      "power": 300,
+      "brand": "Canadian Solar",
+      "price": "280€",
+      "image": "solar-panels-product.png",
+      "description": "Panel diellor i përshtatshëm për instalime rezidenciale.",
+      "specs": {
+        "power": "300W",
+        "efficiency": "18%",
+        "warranty": "20 vjet"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Depozitë Uji 1000L",
+      "category": "water",
+      "capacity": 1000,
+      "brand": "Alb-Tank",
+      "price": "250€",
+      "image": "water-tank-product.png",
+      "description": "Depozitë uji me kapacitet të madh për përdorim rezidencial.",
+      "specs": {
+        "capacity": "1000L",
+        "material": "Plastikë",
+        "warranty": "10 vjet"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Depozitë Uji 500L",
+      "category": "water",
+      "capacity": 500,
+      "brand": "Alb-Tank",
+      "price": "150€",
+      "image": "water-tank-product.png",
+      "description": "Depozitë uji kompakte për familje të vogla.",
+      "specs": {
+        "capacity": "500L",
+        "material": "Plastikë",
+        "warranty": "10 vjet"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Depozitë Uji 2000L",
+      "category": "water",
+      "capacity": 2000,
+      "brand": "Alb-Tank",
+      "price": "450€",
+      "image": "water-tank-product.png",
+      "description": "Depozitë uji industriale me kapacitet të lartë.",
+      "specs": {
+        "capacity": "2000L",
+        "material": "Plastikë",
+        "warranty": "10 vjet"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Panel Diellor 600W",
+      "category": "solar",
+      "power": 600,
+      "brand": "SunPower",
+      "price": "550€",
+      "image": "solar-panels-product.png",
+      "description": "Panel diellor premium me teknologji të fundit.",
+      "specs": {
+        "power": "600W",
+        "efficiency": "24%",
+        "warranty": "25 vjet"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Depozitë Uji 750L",
+      "category": "water",
+      "capacity": 750,
+      "brand": "Alb-Tank",
+      "price": "200€",
+      "image": "uploads/1767974605438-653364153-Panele diellore.png",
+      "description": "Depozitë uji mesatare për familje të mesme.",
+      "specs": {
+        "capacity": "750L",
+        "material": "Plastikë",
+        "warranty": "10 vjet"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Token",
+      "category": "solar",
+      "price": "880",
+      "brand": "Samsung",
+      "description": "dd",
+      "image": "uploads/1767953358578-356671183-20260108_201738.jpg",
+      "power": 3444,
+      "specs": {
+        "power": "3444W",
+        "efficiency": "",
+        "warranty": "10"
+      }
+    },
+    {
+      "id": 11,
+      "name": "filter Uji",
+      "category": "water",
+      "price": "200€",
+      "brand": "EcoSoft",
+      "description": "Filtrim 99%",
+      "image": "uploads/1767987037827-497391206-FILTRA-VJETOR-ECOSOFT-PER-SISTEMIN-PA-MINERALIZUES.1.png",
+      "capacity": 1000,
+      "specs": {
+        "capacity": "1000L",
+        "material": "I",
+        "warranty": "10 vjet"
+      }
+    }
+  ]
+}

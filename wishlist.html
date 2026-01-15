@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - Alb-Energy</title>
+    <meta name="description"
+        content="Produktet e zgjedhura në wishlist-in tënd. Dërgo kërkesën tënde në WhatsApp për një konsultim falas.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        secondary: '#28A745',
+                        accent: '#FFC107',
+                        dark: '#212529',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        heading: ['"Hedvig Letters Sans"', 'sans-serif'],
+                        body: ['"Quattrocento Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F8F9FA;
+            --primary-color: #007BFF;
+            --secondary-color: #28A745;
+            --accent-color: #FFC107;
+            --text-dark: #212529;
+            --text-light: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        .font-heading {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(248, 249, 250, 0.95);
+        }
+
+        .wishlist-counter {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebc5a;
+            transform: translateY(-2px);
+        }
+
+        .wishlist-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-item:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: #f8f9fa;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #e9ecef;
+        }
+
+        .quantity-input {
+            border: none;
+            text-align: center;
+            width: 60px;
+            padding: 8px;
+        }
+
+        .empty-wishlist {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed-top w-full z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="font-heading text-2xl font-bold text-primary">
+                <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Kreu</a>
+                <a href="about.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Rreth
+                    Nesh</a>
+                <a href="catalog.html"
+                    class="text-gray-700 hover:text-primary font-medium transition-colors">Katalogu</a>
+                <a href="wishlist.html" class="text-primary font-medium">Wishlist</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="wishlist.html" class="relative p-2 text-primary">
+                    <i class="fas fa-heart text-xl"></i>
+                    <span id="wishlist-counter"
+                        class="wishlist-counter absolute -top-1 -right-1 text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-4">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="index.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Kreu</a>
+                <a href="about.html" class="block text-gray-700 hover:text-primary font-medium transition-colors">Rreth
+                    Nesh</a>
+                <a href="catalog.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Katalogu</a>
+                <a href="wishlist.html" class="block text-primary font-medium">Wishlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h1 class="font-heading text-4xl md:text-5xl font-bold mb-4 reveal">
+                    Wishlist
+                </h1>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto reveal stagger-delay-1">
+                    Produktet e zgjedhura për kërkesën tënde
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Wishlist Items -->
+                <div class="lg:w-2/3">
+                    <div id="wishlist-items">
+                        <!-- Items will be loaded here by JavaScript -->
+                    </div>
+
+                    <!-- Empty Wishlist -->
+                    <div id="empty-wishlist" class="empty-wishlist p-12 text-center hidden">
+                        <i class="fas fa-heart-broken text-6xl text-gray-300 mb-6"></i>
+                        <h3 class="font-heading text-2xl font-bold text-gray-600 mb-4">Wishlist është bosh</h3>
+                        <p class="text-gray-500 mb-8 max-w-md mx-auto">
+                            Nuk ke zgjedhur asnjë produkt ende. Eksploro katalogun tonë dhe zgjidh produktet që të
+                            interesojnë.
+                        </p>
+                        <a href="catalog.html" class="btn-primary px-8 py-3 rounded-lg font-semibold inline-block">
+                            <i class="fas fa-shopping-cart mr-2"></i>Eksploro Katalogun
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:w-1/3">
+                    <div class="summary-card p-6">
+                        <h3 class="font-heading text-xl font-bold mb-6">Përmbledhje Kërkese</h3>
+
+                        <div class="space-y-4 mb-6" id="summary-items">
+                            <!-- Summary items will be loaded here -->
+                        </div>
+
+                        <div class="border-t pt-4 mb-6">
+                            <div class="flex justify-between items-center text-lg font-bold">
+                                <span>Totali i Produkteve:</span>
+                                <span id="total-items">0</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button onclick="sendWishlistToWhatsApp()"
+                                class="btn-whatsapp w-full px-6 py-3 rounded-lg font-semibold text-lg">
+                                <i class="fab fa-whatsapp mr-2"></i>Dërgo në WhatsApp
+                            </button>
+
+                            <a href="catalog.html"
+                                class="btn-secondary w-full px-6 py-3 rounded-lg font-semibold text-center block">
+                                <i class="fas fa-plus mr-2"></i>Shto më shumë produkte
+                            </a>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                            <p class="text-sm text-blue-800">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Kliko "Dërgo në WhatsApp" për të kontaktuar drejtpërdrejt me ekipin tonë për një ofertë
+                                të personalizuar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-heading text-2xl font-bold mb-4">
+                        <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Zgjidhja jote e besueshme për energji të pastër dhe depozitim uji.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Produkte</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="catalog.html?category=solar" class="hover:text-white transition-colors">Panele
+                                Diellore</a></li>
+                        <li><a href="catalog.html?category=water" class="hover:text-white transition-colors">Depozita
+                                Uji</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kompania</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">Rreth Nesh</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kontakt</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> +355 68 310 3828</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@alb-energy.al</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Tiranë, Shqipëri</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Alb-Energy. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wishlist Page Specific JavaScript
+        function initializeWishlistPage() {
+            displayWishlistItems();
+            updateSummary();
+        }
+
+        function displayWishlistItems() {
+            const container = document.getElementById('wishlist-items');
+            const emptyState = document.getElementById('empty-wishlist');
+
+            if (wishlist.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = wishlist.map(item => createWishlistItem(item)).join('');
+        }
+
+        function createWishlistItem(item) {
+            const specsHtml = item.category === 'solar'
+                ? `<span class="inline-block bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">${item.specs.power}</span>`
+                : `<span class="inline-block bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full">${item.specs.capacity}</span>`;
+
+            return `
+                <div class="wishlist-item p-6 mb-4">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-32 object-cover rounded-lg">
+                        </div>
+                        
+                        <div class="md:w-2/4">
+                            <h3 class="font-heading text-xl font-bold mb-2">${item.name}</h3>
+                            <p class="text-gray-600 mb-3">${item.description}</p>
+                            <div class="space-y-2">
+                                ${specsHtml}
+                                <span class="inline-block bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full">${item.brand}</span>
+                                ${item.category === 'solar' ?
+                    `<span class="inline-block bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full">Eficienca: ${item.specs.efficiency}</span>` : ''
+                }
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-1/4 flex flex-col justify-between items-end">
+                            <div class="text-right mb-4">
+                                <div class="text-2xl font-bold text-primary mb-2">${item.price}</div>
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="updateWishlistQuantity(${item.id}, ${item.quantity - 1})">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" 
+                                           onchange="updateWishlistQuantity(${item.id}, parseInt(this.value))" min="1">
+                                    <button class="quantity-btn" onclick="updateWishlistQuantity(${item.id}, ${item.quantity + 1})">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button onclick="removeFromWishlist(${item.id})" 
+                                    class="text-red-500 hover:text-red-700 font-medium">
+                                <i class="fas fa-trash mr-2"></i>Hiq
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateSummary() {
+            const summaryContainer = document.getElementById('summary-items');
+            const totalItemsElement = document.getElementById('total-items');
+
+            if (wishlist.length === 0) {
+                summaryContainer.innerHTML = '<p class="text-gray-500">Nuk ke zgjedhur asnjë produkt.</p>';
+                totalItemsElement.textContent = '0';
+                return;
+            }
+
+            const totalItems = wishlist.reduce((sum, item) => sum + item.quantity, 0);
+            totalItemsElement.textContent = `${totalItems} produkt${totalItems !== 1 ? 'e' : ''}`;
+
+            summaryContainer.innerHTML = wishlist.map(item => `
+                <div class="flex justify-between items-center text-sm">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span class="font-medium">${item.price}</span>
+                </div>
+            `).join('');
+        }
+
+        // Override the updateWishlistCounter function to also update summary
+        const originalUpdateWishlistCounter = window.updateWishlistCounter;
+        window.updateWishlistCounter = function () {
+            originalUpdateWishlistCounter();
+            if (getCurrentPage() === 'wishlist') {
+                updateSummary();
+            }
+        };
+
+        // Override the removeFromWishlist function to refresh display
+        const originalRemoveFromWishlist = window.removeFromWishlist;
+        window.removeFromWishlist = function (productId) {
+            originalRemoveFromWishlist(productId);
+            if (getCurrentPage() === 'wishlist') {
+                displayWishlistItems();
+                updateSummary();
+            }
+        };
+
+        // Override the updateWishlistQuantity function to refresh display
+        const originalUpdateWishlistQuantity = window.updateWishlistQuantity;
+        window.updateWishlistQuantity = function (productId, newQuantity) {
+            originalUpdateWishlistQuantity(productId, newQuantity);
+            if (getCurrentPage() === 'wishlist') {
+                displayWishlistItems();
+                updateSummary();
+            }
+        };
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

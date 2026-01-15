@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Alb-Energy</title>
+    <meta name="description" content="Paneli i administratorit për menaxhimin e produkteve Alb-Energy.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        secondary: '#28A745',
+                        accent: '#FFC107',
+                        dark: '#212529',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        heading: ['"Hedvig Letters Sans"', 'sans-serif'],
+                        body: ['"Quattrocento Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F8F9FA;
+            --primary-color: #007BFF;
+            --secondary-color: #28A745;
+            --accent-color: #FFC107;
+            --text-dark: #212529;
+            --text-light: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        .font-heading {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(248, 249, 250, 0.95);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .modal {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-input {
+            border: 2px solid #e2e8f0;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed-top w-full z-50 py-4" id="admin-navbar" style="display: none;">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="font-heading text-2xl font-bold text-primary">
+                <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+                <span class="text-sm text-gray-500 ml-2">Admin Panel</span>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700">Mirësevjen, Admin</span>
+                <button onclick="logout()" class="btn-danger px-4 py-2 rounded-lg font-medium">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Dil
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div id="login-section" class="min-h-screen flex items-center justify-center py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-md mx-auto">
+                <div class="login-card p-8">
+                    <div class="text-center mb-8">
+                        <div class="font-heading text-3xl font-bold mb-2">
+                            <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-800">Admin Login</h2>
+                        <p class="text-gray-600">Hyr në panelin e administratorit</p>
+                    </div>
+
+                    <form id="login-form">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" required class="form-input w-full px-4 py-3 rounded-lg"
+                                placeholder="admin@alb-energy.al">
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Fjalëkalimi</label>
+                            <input type="password" id="password" required class="form-input w-full px-4 py-3 rounded-lg"
+                                placeholder="••••••••">
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full px-6 py-3 rounded-lg font-semibold text-lg">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Hyr
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-500">
+                            Demo: Përdor "admin@alb-energy.al" dhe "admin123"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-section" class="min-h-screen py-12" style="display: none;">
+        <div class="container mx-auto px-4 pt-16">
+            <!-- Stats Cards -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="stats-card text-center">
+                    <div class="text-3xl font-bold mb-2" id="total-products">8</div>
+                    <p class="text-sm opacity-90">Total Produkte</p>
+                </div>
+
+                <div class="stats-card text-center">
+                    <div class="text-3xl font-bold mb-2" id="solar-products">5</div>
+                    <p class="text-sm opacity-90">Panele Diellore</p>
+                </div>
+
+                <div class="stats-card text-center">
+                    <div class="text-3xl font-bold mb-2" id="water-products">3</div>
+                    <p class="text-sm opacity-90">Depozita Uji</p>
+                </div>
+
+                <div class="stats-card text-center">
+                    <div class="text-3xl font-bold mb-2">2024</div>
+                    <p class="text-sm opacity-90">Viti Aktual</p>
+                </div>
+            </div>
+
+            <!-- Actions Bar -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-8">
+                <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4 sm:mb-0">
+                    Menaxho Produkte
+                </h2>
+
+                <button onclick="openAddProductModal()" class="btn-primary px-6 py-3 rounded-lg font-semibold">
+                    <i class="fas fa-plus mr-2"></i>Shto Produkt të Ri
+                </button>
+            </div>
+
+            <!-- Products Table -->
+            <div class="product-table">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">ID</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Produkti</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Kategoria</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Çmimi</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Marka</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">Veprime</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4"
+        style="display: none;">
+        <div class="modal-content w-full max-w-2xl p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-heading text-xl font-bold" id="modal-title">Shto Produkt të Ri</h3>
+                <button onclick="closeProductModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Emri i Produktit</label>
+                        <input type="text" id="product-name" required class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="Emri i produktit">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kategoria</label>
+                        <select id="product-category" required class="form-input w-full px-4 py-3 rounded-lg">
+                            <option value="">Zgjidh kategorinë</option>
+                            <option value="solar">Panele Diellore</option>
+                            <option value="water">Depozita Uji</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Çmimi</label>
+                        <input type="text" id="product-price" required class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="450€">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Marka</label>
+                        <input type="text" id="product-brand" required class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="SunPower">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Foto e Produktit</label>
+                        <input type="file" id="product-image" accept="image/*"
+                            class="form-input w-full px-4 py-3 rounded-lg">
+                    </div>
+
+                    <div id="power-field">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Fuqia (W)</label>
+                        <input type="number" id="product-power" class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="500">
+                    </div>
+
+                    <div id="capacity-field" style="display: none;">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kapaciteti (L)</label>
+                        <input type="number" id="product-capacity" class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="1000">
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Përshkrimi</label>
+                    <textarea id="product-description" rows="3" class="form-input w-full px-4 py-3 rounded-lg"
+                        placeholder="Përshkrimi i produktit"></textarea>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mt-6">
+                    <div id="efficiency-field">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Eficienca</label>
+                        <input type="text" id="product-efficiency" class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="22%">
+                    </div>
+
+                    <div id="warranty-field">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Garancia</label>
+                        <input type="text" id="product-warranty" class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="25 vjet">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Materiali</label>
+                        <input type="text" id="product-material" class="form-input w-full px-4 py-3 rounded-lg"
+                            placeholder="Plastikë">
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4 mt-8">
+                    <button type="button" onclick="closeProductModal()"
+                        class="px-6 py-3 border border-gray-300 rounded-lg font-medium hover:bg-gray-50">
+                        Anulo
+                    </button>
+                    <button type="submit" class="btn-primary px-6 py-3 rounded-lg font-semibold">
+                        <i class="fas fa-save mr-2"></i>Ruaj Produktin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-heading text-2xl font-bold mb-4">
+                        <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Zgjidhja jote e besueshme për energji të pastër dhe depozitim uji.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Produkte</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="catalog.html?category=solar" class="hover:text-white transition-colors">Panele
+                                Diellore</a></li>
+                        <li><a href="catalog.html?category=water" class="hover:text-white transition-colors">Depozita
+                                Uji</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kompania</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">Rreth Nesh</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kontakt</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> +355 68 310 3828</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@alb-energy.al</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Tiranë, Shqipëri</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Alb-Energy. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Admin Panel JavaScript
+        let isAuthenticated = false;
+        let editingProductId = null;
+
+        // Demo credentials
+        const DEMO_EMAIL = 'admin@alb-energy.al';
+        const DEMO_PASSWORD = 'admin123';
+
+        // Initialize admin panel - Called by main.js after data load
+        window.initializeAdminPage = function () {
+            initializeAdminPanel();
+        };
+
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     initializeAdminPanel();
+        // });
+
+        function initializeAdminPanel() {
+            // Check if user is already logged in
+            const auth = localStorage.getItem('alb-energy-admin-auth');
+            if (auth === 'true') {
+                isAuthenticated = true;
+                showDashboard();
+            }
+
+            // Setup login form
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+            // Setup product form
+            document.getElementById('product-form').addEventListener('submit', handleProductSubmit);
+
+            // Setup category change handler
+            document.getElementById('product-category').addEventListener('change', handleCategoryChange);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (email === DEMO_EMAIL && password === DEMO_PASSWORD) {
+                isAuthenticated = true;
+                localStorage.setItem('alb-energy-admin-auth', 'true');
+                showDashboard();
+                showNotification('Login i suksesshëm!', 'success');
+            } else {
+                showNotification('Email ose fjalëkalim i gabuar!', 'error');
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+            document.getElementById('admin-navbar').style.display = 'block';
+
+            loadProductsTable();
+            updateStats();
+        }
+
+        function logout() {
+            isAuthenticated = false;
+            localStorage.removeItem('alb-energy-admin-auth');
+            document.getElementById('login-section').style.display = 'flex';
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('admin-navbar').style.display = 'none';
+
+            // Reset form
+            document.getElementById('login-form').reset();
+        }
+
+        function loadProductsTable() {
+            const tbody = document.getElementById('products-table-body');
+            tbody.innerHTML = products.map(product => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="px-6 py-4 text-sm text-gray-900">${product.id}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center">
+                            <img src="${product.image}" alt="${product.name}" class="w-10 h-10 rounded object-cover mr-3">
+                            <div>
+                                <div class="text-sm font-medium text-gray-900">${product.name}</div>
+                                <div class="text-sm text-gray-500">${product.category === 'solar' ? 'Panel Diellor' : 'Depozitë Uji'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900">
+                        <span class="inline-block px-2 py-1 text-xs rounded-full ${product.category === 'solar' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}">
+                            ${product.category === 'solar' ? 'Panel Diellor' : 'Depozitë Uji'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900 font-medium">${product.price}</td>
+                    <td class="px-6 py-4 text-sm text-gray-900">${product.brand}</td>
+                    <td class="px-6 py-4 text-sm">
+                        <div class="flex space-x-2">
+                            <button onclick="editProduct(${product.id})" 
+                                    class="text-blue-600 hover:text-blue-800 font-medium">
+                                <i class="fas fa-edit mr-1"></i>Edit
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" 
+                                    class="text-red-600 hover:text-red-800 font-medium">
+                                <i class="fas fa-trash mr-1"></i>Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('total-products').textContent = products.length;
+            document.getElementById('solar-products').textContent = products.filter(p => p.category === 'solar').length;
+            document.getElementById('water-products').textContent = products.filter(p => p.category === 'water').length;
+        }
+
+        function openAddProductModal() {
+            editingProductId = null;
+            document.getElementById('modal-title').textContent = 'Shto Produkt të Ri';
+            document.getElementById('product-form').reset();
+            document.getElementById('product-modal').style.display = 'flex';
+            handleCategoryChange();
+        }
+
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            editingProductId = productId;
+            document.getElementById('modal-title').textContent = 'Edito Produktin';
+
+            // Fill form with product data
+            document.getElementById('product-id').value = product.id;
+            document.getElementById('product-name').value = product.name;
+            document.getElementById('product-category').value = product.category;
+            document.getElementById('product-price').value = product.price;
+            document.getElementById('product-brand').value = product.brand;
+            document.getElementById('product-description').value = product.description;
+
+            if (product.category === 'solar') {
+                document.getElementById('product-power').value = product.power || '';
+                document.getElementById('product-efficiency').value = product.specs?.efficiency || '';
+                document.getElementById('product-warranty').value = product.specs?.warranty || '';
+            } else {
+                document.getElementById('product-capacity').value = product.capacity || '';
+                document.getElementById('product-material').value = product.specs?.material || '';
+            }
+
+            document.getElementById('product-modal').style.display = 'flex';
+            handleCategoryChange();
+        }
+
+        async function deleteProduct(productId) {
+            if (confirm('A je i sigurt që dëshiron ta fshish këtë produkt?')) {
+                try {
+                    const response = await fetch(`/api/products/${productId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        const index = products.findIndex(p => p.id === productId);
+                        if (index > -1) {
+                            products.splice(index, 1);
+                            loadProductsTable();
+                            updateStats();
+                            showNotification('Produkti u fshi me sukses!', 'success');
+                        }
+                    } else {
+                        showNotification('Gabim gjatë fshirjes', 'error');
+                    }
+                } catch (error) {
+                    console.error(error);
+                    showNotification('Gabim në lidhje me serverin', 'error');
+                }
+            }
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').style.display = 'none';
+            document.getElementById('product-form').reset();
+            editingProductId = null;
+        }
+
+        function handleCategoryChange() {
+            const category = document.getElementById('product-category').value;
+            const powerField = document.getElementById('power-field');
+            const capacityField = document.getElementById('capacity-field');
+            const efficiencyField = document.getElementById('efficiency-field');
+            const warrantyField = document.getElementById('warranty-field');
+
+            if (category === 'solar') {
+                powerField.style.display = 'block';
+                efficiencyField.style.display = 'block';
+                warrantyField.style.display = 'block';
+                capacityField.style.display = 'none';
+            } else if (category === 'water') {
+                powerField.style.display = 'none';
+                efficiencyField.style.display = 'none';
+                warrantyField.style.display = 'none';
+                capacityField.style.display = 'block';
+            } else {
+                // Show all fields for new product
+                powerField.style.display = 'block';
+                capacityField.style.display = 'block';
+                efficiencyField.style.display = 'block';
+                warrantyField.style.display = 'block';
+            }
+        }
+
+        async function handleProductSubmit(e) {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('product-name').value);
+            formData.append('category', document.getElementById('product-category').value);
+            formData.append('price', document.getElementById('product-price').value);
+            formData.append('brand', document.getElementById('product-brand').value);
+            formData.append('description', document.getElementById('product-description').value);
+
+            // Image
+            const imageFile = document.getElementById('product-image').files[0];
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            // Category specific fields
+            const category = document.getElementById('product-category').value;
+            if (category === 'solar') {
+                formData.append('power', document.getElementById('product-power').value);
+                const specs = {
+                    power: document.getElementById('product-power').value + 'W',
+                    efficiency: document.getElementById('product-efficiency').value,
+                    warranty: document.getElementById('product-warranty').value
+                };
+                formData.append('specs', JSON.stringify(specs));
+            } else {
+                formData.append('capacity', document.getElementById('product-capacity').value);
+                const specs = {
+                    capacity: document.getElementById('product-capacity').value + 'L',
+                    material: document.getElementById('product-material').value,
+                    warranty: document.getElementById('product-warranty').value || '10 vjet'
+                };
+                formData.append('specs', JSON.stringify(specs));
+            }
+
+            try {
+                let url = '/api/products';
+                let method = 'POST';
+
+                if (editingProductId) {
+                    url += '/' + editingProductId;
+                    method = 'PUT';
+                }
+
+                const response = await fetch(url, {
+                    method: method,
+                    body: formData // Fetch handles Content-Type for FormData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+
+                    if (editingProductId) {
+                        // Update local array
+                        const index = products.findIndex(p => p.id === editingProductId);
+                        if (index > -1) products[index] = result;
+                        showNotification('Produkti u përditësua me sukses!', 'success');
+                    } else {
+                        products.push(result);
+                        showNotification('Produkti u shtua me sukses!', 'success');
+                    }
+
+                    loadProductsTable();
+                    updateStats();
+                    closeProductModal();
+                } else {
+                    const err = await response.json();
+                    showNotification('Gabim: ' + (err.message || 'Error'), 'error');
+                }
+            } catch (error) {
+                console.error(error);
+                showNotification('Gabim në lidhje me serverin', 'error');
+            }
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alb-Energy - Energji e Pastër për një të Ardhme të Qëndrueshme</title>
+    <meta name="description"
+        content="Alb-Energy ofron panele diellore dhe depozita uji të cilësisë së lartë. Zgjidh energjinë e pastër për një të ardhme më të gjelbër.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        secondary: '#28A745',
+                        accent: '#FFC107',
+                        dark: '#212529',
+                        light: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        heading: ['"Hedvig Letters Sans"', 'sans-serif'],
+                        body: ['"Quattrocento Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans:wght@400;700&family=Quattrocento+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #F8F9FA;
+            --primary-color: #007BFF;
+            --secondary-color: #28A745;
+            --accent-color: #FFC107;
+            --text-dark: #212529;
+            --text-light: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        .font-heading {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 123, 255, 0.1), rgba(40, 167, 69, 0.1)), url('hero-solar.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(248, 249, 250, 0.95);
+        }
+
+        .wishlist-counter {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed-top w-full z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="font-heading text-2xl font-bold text-primary">
+                <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Kreu</a>
+                <a href="about.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Rreth
+                    Nesh</a>
+                <a href="catalog.html"
+                    class="text-gray-700 hover:text-primary font-medium transition-colors">Katalogu</a>
+                <a href="wishlist.html"
+                    class="text-gray-700 hover:text-primary font-medium transition-colors">Wishlist</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="wishlist.html" class="relative p-2 text-gray-700 hover:text-primary transition-colors">
+                    <i class="fas fa-heart text-xl"></i>
+                    <span id="wishlist-counter"
+                        class="wishlist-counter absolute -top-1 -right-1 text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t mt-4">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="index.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Kreu</a>
+                <a href="about.html" class="block text-gray-700 hover:text-primary font-medium transition-colors">Rreth
+                    Nesh</a>
+                <a href="catalog.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Katalogu</a>
+                <a href="wishlist.html"
+                    class="block text-gray-700 hover:text-primary font-medium transition-colors">Wishlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+        class="hero-section min-h-screen flex items-center justify-center text-center pt-20 relative overflow-hidden">
+        <!-- Overlay with gradient -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/30 z-0"></div>
+
+        <div class="container mx-auto px-4 z-10 relative">
+            <div class="max-w-4xl mx-auto">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold mb-6 border border-white/30 reveal">
+                    🚀 E Ardhmja është e Gjelbër
+                </span>
+                <h1
+                    class="font-heading text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-white drop-shadow-lg leading-tight reveal stagger-delay-1">
+                    Energji e Pastër për një <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-green-300">Jetë të
+                        Qëndrueshme</span>
+                </h1>
+
+                <p
+                    class="text-lg md:text-xl mb-10 text-gray-100 drop-shadow-md max-w-2xl mx-auto leading-relaxed reveal stagger-delay-2">
+                    Alb-Energy sjell teknologjinë më të fundit të paneleve diellore dhe sistemeve të depozitimit.
+                    Investoni sot për të kursyer nesër.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center reveal stagger-delay-3">
+                    <a href="catalog.html"
+                        class="group relative px-8 py-4 bg-primary text-white rounded-full font-semibold text-lg overflow-hidden transition-all hover:scale-105 hover:shadow-glow">
+                        <span class="relative z-10">Zbulo Produktet</span>
+                        <div
+                            class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        </div>
+                    </a>
+                    <a href="about.html"
+                        class="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 rounded-full font-semibold text-lg hover:bg-white/20 transition-all hover:scale-105">
+                        Mëso më shumë
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decoration circles -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-primary/20 rounded-full blur-3xl rounded-full z-0"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl rounded-full z-0"></div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold mb-6 text-dark">
+                    Pse të Zgjedhësh <span class="text-primary">Energjinë Diellore?</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Energjia diellore është e pastër, e rinovueshme dhe ekonomike. Zbuloni përfitimet kryesore që
+                    transformojnë jetën tuaj.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="group p-8 rounded-2xl bg-gray-50 hover:bg-white border border-transparent hover:border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 reveal stagger-delay-1">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-leaf text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-dark">Mjedis i Pastër</h3>
+                    <p class="text-gray-600 leading-relaxed">Redukton ndotjen e karbonit dhe ndihmon në mbrojtjen e
+                        planetit për brezat e ardhshëm.</p>
+                </div>
+
+                <div
+                    class="group p-8 rounded-2xl bg-gray-50 hover:bg-white border border-transparent hover:border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 reveal stagger-delay-2">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-wallet text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-dark">Kursim Financiar</h3>
+                    <p class="text-gray-600 leading-relaxed">Ulni faturat e energjisë elektrike deri në <span
+                            class="font-bold text-dark">80%</span> që në vitet e para të instalimit.</p>
+                </div>
+
+                <div
+                    class="group p-8 rounded-2xl bg-gray-50 hover:bg-white border border-transparent hover:border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 reveal stagger-delay-3">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-bolt text-3xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold mb-4 text-dark">Pavarësi Energjetike</h3>
+                    <p class="text-gray-600 leading-relaxed">Prodhoni energjinë tuaj dhe mbrohuni nga rritja e çmimeve
+                        të tregut energjetik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold mb-6 text-dark">
+                    Produktet Tona <span class="text-secondary">Premium</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Koleksion i kuruar i paneleve diellore dhe sistemeve depozituese të standardeve më të larta
+                    ndërkombëtare.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="featured-products">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="catalog.html"
+                    class="inline-flex items-center justify-center px-8 py-4 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-white transition-all duration-300 group">
+                    Shiko të gjitha produktet
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-primary to-secondary relative overflow-hidden reveal">
+        <div class="absolute inset-0 bg-pattern opacity-10"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="font-heading text-3xl md:text-5xl font-bold mb-8 text-white leading-tight">
+                Gati të Fillosh Aventurën tënde<br>të Energjisë së Pastër?
+            </h2>
+            <p class="text-xl mb-10 text-white/90 max-w-2xl mx-auto font-light">
+                Kontakto ekspertët tanë sot për një konsultim falas dhe planifikim të personalizuar.
+            </p>
+            <a href="catalog.html"
+                class="bg-white text-primary px-10 py-5 rounded-full font-bold text-lg inline-block shadow-2xl hover:shadow-glow hover:-translate-y-1 transition-all duration-300">
+                Fillo Tani
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-heading text-2xl font-bold mb-4">
+                        <span class="text-primary">Alb</span><span class="text-secondary">-Energy</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Zgjidhja jote e besueshme për energji të pastër dhe depozitim uji.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Produkte</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="catalog.html?category=solar" class="hover:text-white transition-colors">Panele
+                                Diellore</a></li>
+                        <li><a href="catalog.html?category=water" class="hover:text-white transition-colors">Depozita
+                                Uji</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kompania</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">Rreth Nesh</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading text-lg font-bold mb-4">Kontakt</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> +355 68 310 3828</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@alb-energy.al</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Tiranë, Shqipëri</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Alb-Energy. Të gjitha të drejtat e rezervuara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
